@@ -1,5 +1,6 @@
 package repository;
 
+//
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
@@ -7,7 +8,7 @@ import java.sql.SQLException;
 import model.*;
 
 
-//
+// Expense-data related repository
 public class ExpenseRepository {
 
     private DBConnection sbCon = new DBConnection();
@@ -47,7 +48,17 @@ public class ExpenseRepository {
 
     }
 
+    //
+    public void getExpense(){}
 
+    //
+    public void getExpenseByType(){}
+
+    //
+    public void getExpenseByMonth(){}
+
+    //
+    public void getExpenseByTypeMonth(){}
 
 
 

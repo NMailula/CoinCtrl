@@ -1,16 +1,20 @@
 package repository;
 
+//
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
+//
 import model.*;
 
+//
 public class IncomeRepository {
 
     private DBConnection incomeConnection = new DBConnection();
 
 
+    // Method to save income data into database
     public boolean saveIncome(Income income) {
 
         String saveIncome = "INSERT INTO income (Income_Source, Expected_Amount, Actual_Amount, Difference, income_date) VALUES (?, ?, ?, ?, ?)";
@@ -48,6 +52,15 @@ public class IncomeRepository {
         }
 
     }
+
+    //
+    public boolean ImportIncomeData(){}
+
+    //
+    public boolean ImportMonthData(){}
+
+
+
 
 
 }

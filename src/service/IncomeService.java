@@ -29,4 +29,8 @@ public class IncomeService {
 
 
     }
+
+    //
+    public void IncomeToApp(){}
+
 }

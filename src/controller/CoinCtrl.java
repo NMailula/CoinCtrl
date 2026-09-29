@@ -2,20 +2,22 @@ package controller;
 
 // This class will act as the UI Layer of the entire Coinctrl application (represents the front-end of the application). All user interactions with the system will be handled by this class only
 
-//
 
+//
 import service.*;
 
+//
 import java.time.LocalDate;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
 
-// Controller (main) class
+// Controller (application UI Layer) class
 public class CoinCtrl {
 
+    //
     static Scanner CoinCtrl = new Scanner(System.in);
-
+    //
     static ExpenseService service = new ExpenseService();
     static IncomeService Iservice = new IncomeService();
     static LocalDate ExpenseDate = LocalDate.now();
@@ -28,25 +30,29 @@ public class CoinCtrl {
 public static void AddIncomeUI(){
 
     /*
-
+This module handles the logic for the user to add their income data
      */
 
-    //
+    // Income Title Input prompt
     String IncomeTitle;
     while(true){
 
         System.out.print("Enter Income Title: ");
         IncomeTitle = CoinCtrl.nextLine();
 
-        if(!IncomeTitle.matches("[a-zA-Z]+")){
+        // Input Validation:
+
+        // Updated regex (attempt to allow multiple strings in the IncomeTitle variable)
+        if(!IncomeTitle.matches("[a-zA-Z]+( [a-zA-Z]+)+")){
             System.out.println("Error: Invalid Income Title");
         } else {
+            //
             break;
         }
 
     }
 
-    //
+    // Expected Income Amount input Prompt
     double ExpectedAmount;
     while(true){
 
@@ -56,19 +62,19 @@ public static void AddIncomeUI(){
             System.out.print("Enter Expected Income Amount: R");
             ExpectedAmount = CoinCtrl.nextDouble();
 
-            //
+            // Input Validation/Error Handling
             if(ExpectedAmount < 0){
 
                 System.out.println("Error: Income can't be negative");
             }
-            //
+
+            // Continuation of application after passing Input validation
             else {
                 //
-
                 break;
             }
         }
-        //
+        // Error Handling: Handling an incorrect input
         catch(InputMismatchException e){
             System.out.println("Error: Expected Income Amount must be numerical");
             CoinCtrl.next();
@@ -76,28 +82,28 @@ public static void AddIncomeUI(){
 
     }
 
-    //
+    //Actual Income Amount input Prompt
     double ActualAmount;
     while(true){
 
-        //
+        // Try-Catch block to handle error-prone syntax
         try{
             //
             System.out.print("Enter Actual Income Amount: R");
             ActualAmount = CoinCtrl.nextDouble();
 
-            //
+            // Error Handling:
             if(ActualAmount < 0){
 
                 System.out.println("Error: Income can't be negative");
             }
-            //
+
             else {
                 //
                 break;
             }
         }
-        //
+        // Error Handling: Handling an incorrect input
         catch(InputMismatchException e){
             System.out.println("Error: Income Amount must be numerical");
             CoinCtrl.next();
@@ -123,7 +129,7 @@ public static void AddIncomeUI(){
 
 
 
-    // ------------------------------ All income-related UI syntax ------------------------------
+    // ------------------------------ All expense-related UI syntax ------------------------------
 
     // Add Expense
     public static void addExpenseUI() {
