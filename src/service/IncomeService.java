@@ -12,13 +12,13 @@ public class IncomeService {
     //
     public void IncomeDataProcessing(String incomeTitle, double expectedAmount, double actualAmount) {
 
-        //
-        double difference = expectedAmount - actualAmount;
+        // Syntax to perform simple mathematical function
+        double difference = actualAmount - expectedAmount;
 
         income.setIncomeTitle(incomeTitle);
         income.setExpectedAmount(expectedAmount);
         income.setActualAmount(actualAmount);
-       // income.setDifference(difference);
+        income.setDifference(difference);
 
         //
         System.out.println("Difference is R" + difference);

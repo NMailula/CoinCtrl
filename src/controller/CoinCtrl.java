@@ -43,7 +43,7 @@ This module handles the logic for the user to add their income data
         // Input Validation:
 
         // Updated regex (attempt to allow multiple strings in the IncomeTitle variable)
-        if(!IncomeTitle.matches("[a-zA-Z]+( [a-zA-Z]+)+")){
+        if(IncomeTitle.matches("[a-zA-Z]+( [a-zA-Z]+)+")){
             System.out.println("Error: Invalid Income Title");
         } else {
             //
