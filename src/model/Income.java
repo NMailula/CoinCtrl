@@ -3,7 +3,7 @@ package model;
 
 import java.time.LocalDate;
 
-public class Income {
+public class Income{
 
 
 private String  IncomeTitle;
@@ -25,9 +25,7 @@ public double IncomeDiffArithmetic() {
 
     double difference = ActualAmount - ExpectedAmount;
     return difference;
-
 }
-
 
 // Getters and Setters
     public String getIncomeTitle() {return  IncomeTitle;}
@@ -43,7 +41,5 @@ public double IncomeDiffArithmetic() {
     public void setDifference(double Difference) {this.difference = IncomeDiffArithmetic();}
 
     public LocalDate getIncomeDate() {return  IncomeDate;}
-   // public void setIncomeDate(LocalDate IncomeDate) {this.IncomeDate = IncomeDate;}
-
-
+    public void setIncomeDate(LocalDate IncomeDate) {this.IncomeDate = IncomeDate;}
 }
