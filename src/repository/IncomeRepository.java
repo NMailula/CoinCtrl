@@ -1,9 +1,8 @@
 package repository;
 
 //
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
+import java.sql.*;
+import java.util.ArrayList;
 
 //
 import model.*;
@@ -54,10 +53,42 @@ public class IncomeRepository {
     }
 
     //
-    //public boolean ImportIncomeData(){}
+    public void ImportIncomeData() throws SQLException {
+
+        //SQL query to select all data from Income table
+        String incomeDataImport = "SELECT * FROM income";
+
+        // Income Object as an Array
+       ArrayList<Income> incomeList = new ArrayList<>();
+
+        try(Connection conn = incomeConnection.getConnection();
+        PreparedStatement prdStmt = conn.prepareStatement(incomeDataImport);
+        ResultSet rs = prdStmt.executeQuery();){
+
+            String IncomeTitle = rs.getString("Income_Title");
+            Double ExpectedAmount = rs.getDouble("Expected_amount");
+            Double ActualAmount = rs.getDouble("Actual_amount");
+            Double Difference = rs.getDouble("Difference");
+            Date IncomeDate = rs.getDate("Income_date");
+
+
+            Income  income = new Income();
+            income.setIncomeTitle(IncomeTitle);
+            income.setExpectedAmount(ExpectedAmount);
+            income.setActualAmount(ActualAmount);
+            income.setDifference(Difference);
+            income.set
+
+        }
+
+
+
+    }
 
     //
    //  public boolean ImportMonthData(){}
+
+
 
 
 
