@@ -6,7 +6,7 @@ import repository.*;
 
 import java.time.LocalDate;
 
-//
+// Expense data related service (Interacts with main back end application and repository)
 public class ExpenseService {
 
     //
@@ -14,13 +14,13 @@ public class ExpenseService {
     static Expense expense = new Expense();
 
 
-    //
+    // Processing Expense Data to Expense Repository
     public void ExpenseDataProcessing(String ExpenseTitle, double ExpenseAmount, String ExpenseType, LocalDate ExpenseDate){
 
         //
         if (ExpenseTitle.matches("[a-zA-Z]+ ") || ExpenseAmount > 0) {
 
-            // setting
+            //
             expense.setExpenseTitle(ExpenseTitle);
             expense.setExpenseType(ExpenseType);
             //

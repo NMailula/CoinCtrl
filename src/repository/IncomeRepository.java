@@ -7,7 +7,7 @@ import java.util.ArrayList;
 //
 import model.*;
 
-//
+//  Income class - interacts with the application's database
 public class IncomeRepository {
 
     private DBConnection incomeConnection = new DBConnection();
@@ -16,9 +16,11 @@ public class IncomeRepository {
     // Method to save income data into database
     public boolean saveIncome(Income income) {
 
+        // SQL query to insert income data into DB
         String saveIncome = "INSERT INTO income (Income_Source, Expected_Amount, Actual_Amount, Difference, income_date) VALUES (?, ?, ?, ?, ?)";
 
 
+        //
         try(Connection conn = incomeConnection.getConnection();
         PreparedStatement preparedStatement = conn.prepareStatement(saveIncome)){
 
@@ -45,14 +47,16 @@ public class IncomeRepository {
 
 
 
-        } catch (SQLException e) {
+        }
+        //
+        catch (SQLException e) {
             e.printStackTrace();
             return false;
         }
 
     }
 
-    //
+    // Importing income data from database
     public void ImportIncomeData() throws SQLException {
 
         //SQL query to select all data from Income table
@@ -77,7 +81,7 @@ public class IncomeRepository {
             income.setExpectedAmount(ExpectedAmount);
             income.setActualAmount(ActualAmount);
             income.setDifference(Difference);
-            income.set
+
 
         }
 

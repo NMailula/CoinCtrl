@@ -1,6 +1,6 @@
 package repository;
 
-//
+// Imported Libraries
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
@@ -14,7 +14,7 @@ public class ExpenseRepository {
     private DBConnection sbCon = new DBConnection();
 
 
-    //
+    // Saving expense data to database
     public boolean saveExpense(Expense expense) {
 
         //

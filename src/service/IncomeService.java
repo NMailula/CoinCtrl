@@ -3,13 +3,14 @@ package service;
 import model.*;
 import repository.*;
 
+// Income Service class
 public class IncomeService {
 
     //
     IncomeRepository IR = new IncomeRepository();
     Income income = new Income();
 
-    //
+    // Processing Income Data (Saving data to Income Repository)
     public void IncomeDataProcessing(String incomeTitle, double expectedAmount, double actualAmount) {
 
         // Syntax to perform simple mathematical function
@@ -30,7 +31,7 @@ public class IncomeService {
 
     }
 
-    //
+    // Importing Income data to model and 'front-end'
     public void IncomeToApp(){}
 
 }
